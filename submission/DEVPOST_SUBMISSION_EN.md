@@ -32,3 +32,5 @@ Designing a scheduler that respects multiple timing constraints simultaneouslyâ€
 ## What's next for ClearDose
 - Barcode/OCR bottle scanning on mobile cameras to auto-extract `Drug Facts` active ingredients.
 - Multilingual caregiver printouts (English, Traditional Chinese, Spanish) for multi-generational households.
+
+**AI tools used:** Built with AI coding assistance (Claude Code / Codex); all code, tests and data were reviewed and run by the author. Data sources: curated reference data in the repo and the public openFDA Drug Label API.
