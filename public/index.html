@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearDose — Medication Interaction, Hidden Overdose &amp; Schedule Safety Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <div class="eyebrow">CLINICAL SAFETY &amp; PHARMACOLOGY STUDIO // GENHACKS 2026</div>
+        <h1 class="brand-title">ClearDose</h1>
+        <p class="brand-sub">Catch hidden multi-bottle ingredient overdoses, dangerous drug-supplement interactions, and build a conflict-free 24-hour pill timeline.</p>
+      </div>
+      <div class="masthead-actions">
+        <span class="disclaimer-pill">Educational Tool — Confirm changes with a pharmacist or physician</span>
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-ghost" id="clear-regimen-btn">Clear Regimen</button>
+          <button type="button" class="btn btn-primary" id="print-card-btn">Print Pharmacist Card</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preset-bar no-print">
+      <span class="preset-label">1-Click Clinical Scenarios:</span>
+      <button type="button" class="preset-btn active" data-preset="grandpa">1. Grandpa&apos;s Flu Week (Hidden Overdose)</button>
+      <button type="button" class="preset-btn" data-preset="finals">2. College Finals Week (Serotonin + Caffeine)</button>
+      <button type="button" class="preset-btn" data-preset="chronic">3. Chronic Care Spacing (4h Thyroid Conflict)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT COLUMN: MEDICATION CABINET -->
+    <aside class="cabinet-col no-print">
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Active Regimen (<span id="active-count">0</span>)</h2>
+            <p class="card-sub">Adjust daily doses to see real-time overdose &amp; interaction changes.</p>
+          </div>
+        </div>
+        <div id="active-regimen-list" class="regimen-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Add Medication / Supplement</h2>
+            <p class="card-sub">32 curated Rx, OTC, supplements &amp; food triggers.</p>
+          </div>
+        </div>
+        <div class="filter-row">
+          <label class="sr-only" for="catalog-search">Search medications</label>
+          <input id="catalog-search" type="search" placeholder="Filter by brand, generic, or ingredient (e.g. Acetaminophen)..." />
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="ALL">All</option>
+            <option value="Rx">Rx</option>
+            <option value="OTC">OTC</option>
+            <option value="Supplement">Supplement</option>
+            <option value="Food/Drink">Food/Drink</option>
+          </select>
+        </div>
+        <div id="catalog-list" class="catalog-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div>
+            <h2>Live FDA Label Lookup</h2>
+            <p class="card-sub">Optional live lookup via public openFDA Drug Label API (zero key).</p>
+          </div>
+        </div>
+        <form id="fda-form" class="fda-form">
+          <label class="sr-only" for="fda-query">Drug name for openFDA lookup</label>
+          <input id="fda-query" type="text" placeholder="e.g. Metoprolol, Ozempic, Azithromycin..." required />
+          <button type="submit" class="btn btn-ghost">Query FDA</button>
+        </form>
+        <div id="fda-result" class="fda-result hidden" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN: SAFETY DASHBOARD -->
+    <section class="dashboard-col">
+      <!-- Safety Readiness Header Strip -->
+      <article class="card status-strip" id="status-strip">
+        <div class="status-main">
+          <div class="status-eyebrow">REGIMEN SAFETY READINESS</div>
+          <h2 id="status-label">--</h2>
+          <p id="status-summary" class="card-sub">Add medications or select a scenario above.</p>
+        </div>
+        <div class="score-badges">
+          <div class="score-box">
+            <span class="score-num" id="safety-score">--</span>
+            <span class="score-den">/100</span>
+          </div>
+          <div class="count-pills">
+            <span class="badge badge-crimson" id="cnt-critical">0 Critical</span>
+            <span class="badge badge-amber" id="cnt-moderate">0 Moderate</span>
+            <span class="badge badge-teal" id="cnt-spacing">0 Spacing</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Hidden Active-Ingredient Overdose Gauges -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Hidden Active-Ingredient Daily Totals</h2>
+            <p class="card-sub">Detects cumulative milligrams hiding across multiple OTC cold, pain, and energy products.</p>
+          </div>
+        </div>
+        <div id="ingredient-gauges" class="gauges-grid"></div>
+      </article>
+
+      <!-- Interactive Drug Interaction Graph & Findings -->
+      <div class="two-col-panel">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Interaction Network</h2>
+              <p class="card-sub">Click any connection line to inspect mechanism.</p>
+            </div>
+          </div>
+          <div id="interaction-graph-wrap" class="svg-host"></div>
+          <div class="legend-row">
+            <span><i class="swatch swatch-crimson"></i> Critical Hazard</span>
+            <span><i class="swatch swatch-amber"></i> Moderate / Duplicate</span>
+            <span><i class="swatch swatch-teal"></i> 4h Spacing Conflict</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Detected Alerts (<span id="alert-count">0</span>)</h2>
+              <p class="card-sub">Ranked by clinical severity with plain-English action steps.</p>
+            </div>
+          </div>
+          <div id="alerts-list" class="alerts-list"></div>
+        </article>
+      </div>
+
+      <!-- 24-Hour Conflict-Free Pill Timeline -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>24-Hour Conflict-Free Pill Timeline</h2>
+            <p class="card-sub">Automatically honors empty-stomach rules and separates absorption-conflicting supplements by &ge;4 hours.</p>
+          </div>
+        </div>
+        <div id="spacing-notes" class="spacing-notes hidden"></div>
+        <div id="timeline-grid" class="timeline-grid"></div>
+      </article>
+
+      <!-- Printable Pharmacist Question Sheet -->
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Pharmacist &amp; Doctor Question Sheet</h2>
+            <p class="card-sub">Bring this checklist to your pharmacy counter or telehealth visit.</p>
+          </div>
+          <button type="button" class="btn btn-mini no-print" id="copy-questions-btn">Copy Checklist</button>
+        </div>
+        <ol id="pharmacist-questions" class="question-list"></ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="footer-inner">
+      <span><strong>ClearDose</strong> — Built for GenHacks 2026 (Healthcare &amp; Environmental Track).</span>
+      <span>100% Client-Side Pharmacology Engine + Optional Public <a href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noopener noreferrer">openFDA Drug Label API</a>.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

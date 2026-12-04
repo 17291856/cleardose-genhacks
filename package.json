@@ -1,0 +1,15 @@
+{
+  "name": "cleardose-genhacks",
+  "version": "1.0.0",
+  "description": "ClearDose — Medication Interaction, Hidden Active-Ingredient Overdose & 24-Hour Pill Schedule Safety Studio for GenHacks 2026.",
+  "type": "module",
+  "main": "server.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}
