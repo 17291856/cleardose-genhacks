@@ -1,6 +1,6 @@
 # ClearDose（GenHacks 2026）免費部署與 Devpost 交件 4 步驟指南
 
-> **賽事頁面**：<https://genhacks-2026.devpost.com/>  
+> **賽事頁面**：<https://genhacks-open.devpost.com/>  
 > **截止時間**：台灣時間 **2026/12/27（日）06:00**（12/26 17:00 ET）。  
 > **獎金與資格**：**CAD \$500（第 1 名）／CAD \$200（第 2 名）真現金** ＋ 贊助點數（總獎池 CAD \$1,050+），全球 13+ 學生單人可打、台灣完全合格。  
 > **為什麼這場好拿錢**：純靜態網頁（0 後端失敗風險、0 付費 API Key、0 流量需求），學生賽對手強度低，我們把實機圖表、藥理互動網與列印藥師卡做到專業級，評審 10 秒就看懂！
@@ -37,7 +37,7 @@
 ---
 
 ## 第 4 步：在 12/27 06:00 前到 Devpost 送出
-1. 打開 <https://genhacks-2026.devpost.com/> 點 **Join Hackathon**（若帳號是學生身分即可參賽）。
+1. 打開 <https://genhacks-open.devpost.com/> 點 **Join Hackathon**（若帳號是學生身分即可參賽）。
 2. 點 **Submit Project**：
    - 賽道選 **Healthcare & Environmental**
    - 貼上 **Live Demo 網址**、**GitHub Repo 網址**、**YouTube/Loom 影片網址**

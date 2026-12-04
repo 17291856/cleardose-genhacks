@@ -1,5 +1,6 @@
 # Paste these into Devpost (GenHacks 2026)
 
+- Hackathon page: https://genhacks-open.devpost.com/
 - Track: Healthcare & Environmental
 - Live demo: https://17291856.github.io/cleardose-genhacks/
 - GitHub: https://github.com/17291856/cleardose-genhacks
